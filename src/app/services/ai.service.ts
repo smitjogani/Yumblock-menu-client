@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
     providedIn: 'root'
 })
 export class AiService {
-    private apiUrl = 'http://localhost:5000/api/ai';
+    private apiUrl = 'https://yumblock-menu-server.vercel.app/api/ai';
 
     constructor(private http: HttpClient) { }
 
