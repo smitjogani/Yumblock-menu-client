@@ -11,6 +11,10 @@ const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full'
   },
+  {
+    path: 'create-item',
+    loadChildren: () => import('./create-item/create-item.module').then( m => m.CreateItemPageModule)
+  },
 ];
 
 @NgModule({

@@ -1,37 +1,187 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
-
-/* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
-
-/* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--ion-background-color);
+    color: var(--ion-text-color);
+}
+
+/* Glassmorphism Panel - Clean & Brand Aligning */
+.glass-panel {
+    background: #ffffff;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    /* Softer shadow */
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+/* Magic Button (Primary Brand Gradient) */
+.magic-btn {
+    --background: linear-gradient(135deg, #900d3d 0%, #c70039 100%);
+    --border-radius: 12px;
+    --box-shadow: 0 4px 15px rgba(144, 13, 61, 0.3);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: capitalize;
+    transition: transform 0.2s;
+    color: white;
+}
+
+.magic-btn:active {
+    transform: scale(0.98);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cart Popover Styles */
+ion-popover.cart-popover {
+    --width: 90vw;
+    --min-width: 300px;
+    --max-width: 360px;
+}
+
+ion-popover.cart-popover ion-content {
+    --background: #fff;
+}
+
+/* Cart Header matching brand */
+ion-popover.cart-popover ion-toolbar {
+    --background: #900d3d;
+    --color: white;
+}
+
+.cart-items ion-thumbnail {
+    --border-radius: 8px;
+}
+
+.cart-items ion-item {
+    --background: transparent;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cart-total {
+    background: #ffffff;
+    border-top: 1px solid #eee;
+}
+
+.checkout-btn {
+    --background: #2ecc71;
+    /* Green for action */
+    --background-activated: #27ae60;
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+.empty-cart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #aaa;
+
+    ion-icon {
+        font-size: 64px;
+        margin-bottom: 16px;
+        opacity: 0.5;
+    }
+}
+
+/* Custom Inputs - Light Theme Friendly */
+ion-item.custom-input {
+    --background: #fff;
+    --border-color: #eee;
+    --color: #333;
+    --highlight-color-focused: var(--ion-color-secondary);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+ion-textarea.custom-textarea {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    background: #fff;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* Responsive Container */
+.content-container {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.preview-image {
+    border-radius: 16px;
+    width: 100%;
+    height: auto;
+    min-height: 250px;
+    max-height: 400px;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.preview-image:hover {
+    transform: scale(1.02);
+}
+
+/* Branded Toast */
+.branded-toast {
+    --background: #900d3d;
+    --color: white;
+    --border-radius: 50px;
+    --box-shadow: 0 4px 10px rgba(144, 13, 61, 0.3);
+    font-weight: 600;
+}
+
+.qty-badge {
+    background: #900d3d;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    margin-left: 8px;
+    vertical-align: middle;
+}

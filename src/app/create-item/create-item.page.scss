@@ -1,0 +1,40 @@
+:host {
+    /* Use global background */
+}
+
+/* Local specific overrides if needed, but keeping it minimal to inherit globals */
+.image-section {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.image-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.upload-btn-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+
+    input[type=file] {
+        font-size: 100px;
+        position: absolute;
+        left: 0;
+        top: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.save-btn {
+    --background: linear-gradient(to right, #00b894, #00cec9);
+    --border-radius: 12px;
+    margin-top: 20px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 184, 148, 0.4);
+}

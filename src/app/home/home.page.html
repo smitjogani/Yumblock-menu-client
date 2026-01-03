@@ -1,20 +1,108 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-popover trigger="cart-btn" side="bottom" alignment="end" [arrow]="true" class="cart-popover" #cartPopover>
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Your Order</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cartPopover.dismiss()">
+            <ion-icon name="close-circle-outline" size="large"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="cart-content">
+      <div class="cart-items" *ngIf="cartItems.length > 0">
+        <ion-item *ngFor="let item of cartItems; let i = index">
+          <ion-thumbnail slot="start">
+            <img [src]="item.imageUrl || 'assets/images/default-food.png'" />
+          </ion-thumbnail>
+          <ion-label>
+            <h3>{{ item.title }}</h3>
+            <p>
+              ₹{{ item.price }}
+              <span *ngIf="item.quantity > 1" class="qty-badge">x{{ item.quantity }}</span>
+            </p>
+          </ion-label>
+          <ion-button fill="clear" color="danger" slot="end" (click)="removeFromCart(i)">
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
+      <div class="empty-cart" *ngIf="cartItems.length === 0">
+        <ion-icon name="cart-outline"></ion-icon>
+        <p>Your cart is empty</p>
+      </div>
+    </ion-content>
+    <ion-footer *ngIf="cartItems.length > 0">
+      <ion-toolbar>
+        <div class="cart-total ion-padding">
+          <h3>Total: ₹{{ cartTotal | number:'1.2-2' }}</h3>
+          <ion-button expand="block" class="checkout-btn">Checkout via WhatsApp</ion-button>
+        </div>
+      </ion-toolbar>
+    </ion-footer>
+  </ng-template>
+</ion-popover>
+
+<div class="ion-page" id="main-content">
+  <ion-header [translucent]="true" class="ion-no-border">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title>
+        <div class="logo-text">YumBlock Menu</div>
+      </ion-title>
+      <ion-buttons slot="end">
+        <ion-button id="cart-btn">
+          <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+          <ion-badge color="danger" *ngIf="cartCount > 0" class="cart-badge">{{ cartCount }}</ion-badge>
+        </ion-button>
+      </ion-buttons>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
-</ion-content>
+  <ion-content [fullscreen]="true" class="main-content">
+    <ion-refresher slot="fixed" (ionRefresh)="refreshMenu($event)">
+      <ion-refresher-content></ion-refresher-content>
+    </ion-refresher>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" size-md="6" size-lg="4" *ngFor="let item of menuItems">
+          <ion-card class="menu-card glass-card">
+            <div class="image-container">
+              <img [src]="item.imageUrl" [alt]="item.title"
+                onerror="this.src='https://placehold.co/600x400?text=No+Image'" />
+            </div>
+            <ion-card-header>
+              <div class="price-tag">₹{{ item.price }}</div>
+              <ion-card-title class="card-title">{{ item.title }}</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p class="description">{{ item.description }}</p>
+              <div class="actions">
+                <ion-button fill="outline" class="whatsapp-btn" (click)="share(item)">
+                  <ion-icon name="logo-whatsapp" slot="icon-only"></ion-icon>
+                </ion-button>
+                <ion-button expand="block" class="add-btn" (click)="addToCart(item)">
+                  ADD TO CART
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <div *ngIf="menuItems.length === 0" class="empty-state">
+      <ion-icon name="restaurant-outline"></ion-icon>
+      <p>No menu items yet.</p>
+      <p>Tap + to create one!</p>
+    </div>
+
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button (click)="goToCreate()">
+        <ion-icon name="add"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  </ion-content>
+</div>

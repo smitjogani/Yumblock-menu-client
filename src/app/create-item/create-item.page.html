@@ -1,0 +1,68 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Create New Dish</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="content-container">
+    <div class="input-section glass-panel">
+      <h3>Describe your dish</h3>
+      <ion-textarea placeholder="e.g. 'Spicy Thai Green Curry with jasmine rice for 15'" [(ngModel)]="userInput"
+        rows="6" class="custom-textarea">
+      </ion-textarea>
+      <ion-button expand="block" (click)="processText()" [disabled]="!userInput || isProcessing" class="magic-btn">
+        <ion-icon name="sparkles" slot="start"></ion-icon>
+        Generate Details
+      </ion-button>
+    </div>
+
+    <div *ngIf="isGenerated" class="form-section glass-panel fade-in">
+      <h3>Review & Edit</h3>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Title</ion-label>
+        <ion-input [(ngModel)]="title"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Description</ion-label>
+        <ion-textarea [(ngModel)]="description" rows="5"></ion-textarea>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Price (₹)</ion-label>
+        <ion-input type="number" [(ngModel)]="price"></ion-input>
+      </ion-item>
+
+      <div class="image-section">
+        <img [src]="imageUrl" (error)="handleImageError()" class="preview-image" />
+
+
+        <div class="image-options">
+          <ion-button size="small" fill="outline" (click)="generateAiImage()">
+            <ion-icon name="color-wand-outline" slot="start"></ion-icon>
+            AI Image
+          </ion-button>
+          <div class="upload-btn-wrapper">
+            <ion-button size="small" fill="outline">
+              <ion-icon name="camera-outline" slot="start"></ion-icon>
+              Photo
+            </ion-button>
+            <input type="file" name="myfile" (change)="onFileSelected($event)" accept="image/*" />
+          </div>
+        </div>
+      </div>
+
+      <ion-button expand="block" class="save-btn" (click)="saveItem()">
+        Save to Menu
+      </ion-button>
+
+    </div>
+  </div>
+
+</ion-content>
